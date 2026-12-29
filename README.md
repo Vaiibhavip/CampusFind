@@ -1,4 +1,4 @@
-﻿# CampusFind – College Lost & Found Management System
+# CampusFind – College Lost & Found Management System
 
 ## About the Project
 CampusFind is a web-based Lost and Found Management System designed for college campuses. It helps students report lost and found items, search for belongings, and connect with the rightful owners through an organized platform.
@@ -25,4 +25,7 @@ CampusFind is a web-based Lost and Found Management System designed for college 
 
 ## Project Status
 Currently under development.
+
+
+
 
