@@ -1,0 +1,249 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusFind</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #155E63;
+            --secondary: #339A96;
+            --light-teal: #E4F3F0;
+            --warm-white: #FFFEFA;
+            --muted: #647575;
+        }
+
+        body {
+            background: var(--warm-white);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--primary);
+            padding: 12px 30px;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .main-section {
+            min-height: calc(100vh - 68px);
+            display: flex;
+            align-items: center;
+            padding: 45px 15px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 35px rgba(21, 94, 99, 0.12);
+            max-width: 950px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .left-panel {
+            background: var(--light-teal);
+            padding: 50px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .left-panel h2 {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .left-panel p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .left-panel img {
+            max-width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            margin-top: 20px;
+        }
+
+        .right-panel {
+            padding: 50px 45px;
+        }
+
+        .form-title {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .form-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #D8E4E1;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.2rem rgba(51, 154, 150, 0.15);
+        }
+
+        .login-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .signup-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signup-link:hover {
+            color: var(--secondary);
+        }
+
+        @media(max-width: 767px) {
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'landing' %}">
+            <img src="{% static 'CampusFind/assets/campusfind-logo.png' %}"
+                 class="logo" alt="CampusFind Logo">
+            CampusFind
+        </a>
+    </div>
+</nav>
+
+<section class="main-section">
+    <div class="login-card">
+        <div class="row g-0">
+
+            <div class="col-md-5 left-panel">
+                <h2>Welcome Back!</h2>
+
+                <p>
+                    Your lost belongings might be closer
+                    than you think. Log in and reconnect
+                    with what matters.
+                </p>
+
+                <img src="{% static 'CampusFind/assets/submain.webp' %}"
+                     alt="CampusFind illustration">
+            </div>
+
+            <div class="col-md-7 right-panel">
+
+                <h2 class="form-title">Login</h2>
+
+                <p class="form-subtitle mb-4">
+                    Enter your credentials to continue.
+                </p>
+
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               placeholder="Enter your username"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               required>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        Login
+                    </button>
+                </form>
+
+                <p class="text-center mt-4 mb-0">
+                    Don't have an account?
+                    <a href="{% url 'signup' %}" class="signup-link">
+                        Create Account
+                    </a>
+                </p>
+
+                <p class="text-center mt-3">
+                    <a href="{% url 'landing' %}" class="signup-link">
+                        Back to Home
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

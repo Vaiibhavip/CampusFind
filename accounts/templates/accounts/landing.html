@@ -1,0 +1,669 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFind | Lost & Found</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #155E63;
+            --secondary: #339A96;
+            --light-teal: #E4F3F0;
+            --warm-white: #FFFEFA;
+            --dark: #183F43;
+            --text: #536B6B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--warm-white);
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--primary);
+            padding: 13px 0;
+            box-shadow: 0 4px 18px rgba(10, 50, 53, 0.12);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .logo {
+            height: 46px;
+            width: 46px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .nav-link {
+            color: #E3F1EF !important;
+            margin-right: 22px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .login-btn {
+            background: white;
+            color: var(--primary);
+            border: 2px solid white;
+            padding: 10px 27px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .login-btn:hover {
+            background: var(--light-teal);
+            border-color: var(--light-teal);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 90px 0 100px;
+            background:
+                radial-gradient(circle at 85% 20%, #E4F3F0 0%, transparent 30%),
+                linear-gradient(120deg, #FFFEFA 45%, #F0F8F5 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: var(--light-teal);
+            color: var(--primary);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 49px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .hero h2 {
+            color: var(--secondary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 34px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 510px;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .explore-btn {
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 9px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(21, 94, 99, 0.18);
+        }
+
+        .how-btn {
+            color: var(--primary);
+            font-weight: 700;
+            padding: 13px 18px;
+            text-decoration: none;
+        }
+
+        .how-btn:hover {
+            color: var(--secondary);
+        }
+
+        /* HERO IMAGE */
+
+        .hero-visual {
+            position: relative;
+            padding: 18px;
+            background: linear-gradient(145deg, #D9EFEB, #B9DEDA);
+            border-radius: 35px;
+            box-shadow: 0 22px 45px rgba(21, 94, 99, 0.13);
+            transform: none;
+}
+
+        .hero-visual img {
+            width: 100%;
+            height: 355px;
+            object-fit: contain;
+            border-radius: 23px;
+            display: block;
+        }
+
+        .floating-note {
+            position: absolute;
+            left: -25px;
+            bottom: 30px;
+            background: white;
+            color: var(--primary);
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(21, 94, 99, 0.15);
+            transform: rotate(-2deg);
+        }
+
+        /* INTRO STRIP */
+
+        .intro-strip {
+            background: var(--primary);
+            color: white;
+            padding: 24px 15px;
+            text-align: center;
+        }
+
+        .intro-strip p {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 85px 0;
+            background: var(--warm-white);
+        }
+
+        .section-label {
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .section-heading {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .section-description {
+            color: var(--text);
+            font-size: 15px;
+            margin-top: 12px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            height: 100%;
+            padding: 30px 25px;
+            border: 1px solid #E1EFEC;
+            border-radius: 17px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(21, 94, 99, 0.10);
+            border-color: #B8DCD7;
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: var(--light-teal);
+            color: var(--primary);
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h4 {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* BOTTOM CTA */
+
+        .cta-section {
+            padding: 65px 15px;
+            background: var(--light-teal);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #103F43;
+            color: #D5E7E4;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .hero {
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h2 {
+                font-size: 29px;
+            }
+
+            .hero-visual {
+                margin-top: 45px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                text-align: center;
+                padding: 55px 0 70px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero h2 {
+                font-size: 25px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                margin: 35px 15px 0;
+                transform: none;
+            }
+
+            .hero-visual img {
+                height: 260px;
+            }
+
+            .floating-note {
+                left: -12px;
+                bottom: 15px;
+            }
+
+            .section-heading {
+                font-size: 27px;
+            }
+
+            .features {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'landing' %}">
+            <img src="{% static 'CampusFind/assets/campusfind-logo.png' %}"
+                 alt="CampusFind Logo"
+                 class="logo">
+
+            CampusFind
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <div class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center">
+
+                <a href="#how-it-works" class="nav-link">
+                    How It Works
+                </a>
+
+                <a href="#about" class="nav-link">
+                    About
+                </a>
+
+                <a href="{% url 'user_login' %}" class="login-btn mt-2 mt-lg-0">
+                    LOGIN
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="col-lg-6 hero-content">
+
+                <span class="hero-label">
+                    YOUR CAMPUS LOST & FOUND COMMUNITY
+                </span>
+
+                <h1>
+                    Lost Something<br>
+                    on Campus?
+                </h1>
+
+                <h2>Let's help you find it!</h2>
+
+                <p>
+                    Searched every corner of campus?
+                    Don't stress! CampusFind makes it easier
+                    to report lost belongings, share found items
+                    and reconnect people with what matters.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#how-it-works" class="explore-btn">
+                        Explore Us &nbsp; →
+                    </a>
+
+                    <a href="#about" class="how-btn">
+                        Discover CampusFind
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT IMAGE -->
+
+            <div class="col-lg-6">
+
+                <div class="hero-visual">
+
+                    <img src="{% static 'CampusFind/assets/main.png' %}"
+                         alt="Students searching for lost belongings on campus">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRO STRIP -->
+
+<section class="intro-strip">
+    <p>
+        One campus. One community. Helping belongings find their way home.
+    </p>
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="features" id="how-it-works">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="section-label">
+                SIMPLE. CONVENIENT. CONNECTED.
+            </span>
+
+            <h2 class="section-heading">
+                How CampusFind Helps You
+            </h2>
+
+            <p class="section-description">
+                A simple way to make lost and found easier within your campus.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- FEATURE 1 -->
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ?
+                    </div>
+
+                    <h4>Report Lost Items</h4>
+
+                    <p>
+                        Lost something on campus?
+                        Share the details of your missing
+                        belongings so others can help you find them.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        +
+                    </div>
+
+                    <h4>Report Found Items</h4>
+
+                    <p>
+                        Found something that belongs to someone?
+                        Post its details and help it reach
+                        its rightful owner.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ✓
+                    </div>
+
+                    <h4>Reconnect With Items</h4>
+
+                    <p>
+                        Browse reported items and bring
+                        the campus community together
+                        through a simple lost and found process.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT / CTA -->
+
+<section class="cta-section" id="about">
+
+    <div class="container">
+
+        <h2>Be a Part of the CampusFind Community</h2>
+
+        <p>
+            Let's make campus a place where lost things can be found.
+        </p>
+
+        <a href="{% url 'user_login' %}" class="explore-btn">
+            Get Started →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+        <p>
+            © 2026 CampusFind. Made for a more connected campus.
+        </p>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
